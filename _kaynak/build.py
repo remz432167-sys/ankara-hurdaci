@@ -20,7 +20,7 @@ KORU = {"_kaynak", ".git", ".gitignore", "README.md"}
 SURUM = "1"
 GEN = (480, 800, 1400)
 FOTO = {}   # ad -> (w, h)
-FOTO_ALT = {"kapak": "Türlerine göre ayrılmış metal hurdalar", "metal": "Bakır, pirinç, alüminyum ve kablo hurdaları",
+FOTO_ALT = {"insan": "Hurdacıların apartman önünde hurda teslim aldığı an", "kapak": "Türlerine göre ayrılmış metal hurdalar", "metal": "Bakır, pirinç, alüminyum ve kablo hurdaları",
             "toplama": "Evden ve iş yerinden toplanan hurdalar"}
 LOGO = None
 
@@ -114,7 +114,7 @@ def alt():
     hz = "".join(f'<li><a href="/{s}/">{E(a)}</a></li>' for s, a, *_ in HIZMETLER)
     il = "".join(f'<li><a href="/{s}-hurdaci/">{E(a)} Hurdacı</a></li>' for s, a, *_ in ILCELER)
     return f'''<footer class="ah-alt"><div class="ah-k ah-alt-grid">
-<div>{logo_html("ah-logo--acik")}<p>Ankara'da evden, iş yerinden ve şantiyeden hurda alımı.</p>
+<div>{logo_html("ah-logo--acik")}<p>Ankara'da evden, iş yerinden ve şantiyeden hurda alımı. Adresten alım, kapıda ödeme.</p>
 <p class="ah-alt-tel"><a href="tel:{TEL}">{TELG}</a><br><a href="tel:{TEL2}">{TEL2G}</a></p>
 <p>{E(" & ".join(FIRMA["yetkililer"]))}</p></div>
 <div><h2>Hurda Türleri</h2><ul>{hz}</ul></div><div><h2>İlçeler</h2><ul>{il}</ul></div></div>
@@ -183,7 +183,7 @@ def yaz(url, title, desc, govde, aktif="", ld=None, noindex=False):
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="{E(FIRMA['ad'])}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{ALAN}{url}">{og}
 <meta name="geo.region" content="TR-06"><meta name="geo.placename" content="Ankara">
-<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/ah.css?v={SURUM}">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ah.css?v={SURUM}">
 <script type="application/ld+json">{graf}</script>{gtag()}
 </head><body>
 {ust(aktif)}
@@ -203,9 +203,13 @@ def ust_bolum(h1, giris, etiket="", foto=None, buyuk=False):
     if "kapak" in FOTO:
         et = f'<p class="ah-etiket">{E(etiket)}</p>' if etiket else ""
         bg = f'<div class="ah-hero-bg">{resim("kapak", "100vw", True, alt="")}</div>'
-        rozet = ('<ul class="ah-rozet"><li>Adresten alım</li><li>Tüm metal türleri</li><li>7 ilçede hizmet</li></ul>' if buyuk else "")
-        return f'''<section class="ah-hero{' ah-hero--buyuk' if buyuk else ''}">{bg}<div class="ah-k ah-hero-ic"><div class="ah-hero-metin">{et}<h1>{E(h1)}</h1><p class="ah-lead">{E(giris)}</p>{cta()}
-<p class="ah-ikinci">İkinci hat: <a href="tel:{TEL2}">{TEL2G}</a></p>{rozet}</div></div></section>'''
+        rozet = '<ul class="ah-rozet"><li>Kapıda ödeme</li><li>Adresten alım</li><li>Tüm metal türleri</li></ul>'
+        sag = ""
+        if buyuk and "insan" in FOTO:
+            sag = (f'<figure class="ah-hero-kart">{resim("insan", "(max-width: 900px) 100vw, 520px", True)}'
+                   '<div class="ah-hero-rozet"><b>Kapıda ödeme</b><span>Hurdanız adresinizden alınır</span></div><figcaption>Temsili görsel</figcaption></figure>')
+        return f'''<section class="ah-hero{' ah-hero--buyuk' if buyuk else ''}">{bg}<div class="ah-k ah-hero-ic{' ah-hero-ic--iki' if sag else ''}"><div class="ah-hero-metin">{et}<h1>{E(h1)}</h1><p class="ah-lead">{E(giris)}</p>{cta()}
+<p class="ah-ikinci">İkinci hat: <a href="tel:{TEL2}">{TEL2G}</a></p>{rozet}</div>{sag}</div></section>'''
     f = ""
     if foto:
         f = '<div class="ah-ikonlar">' + "".join(f'<a href="/{s}/">{IKON[i]}<span>{E(KISA[i])}</span></a>' for s, a, i, _ in HIZMETLER) + "</div>"
@@ -217,6 +221,17 @@ def ust_bolum(h1, giris, etiket="", foto=None, buyuk=False):
 def ikon_serit():
     k = "".join(f'<a href="/{s}/"><i>{IKON[i]}</i><span>{E(KISA[i])}</span></a>' for s, a, i, _ in HIZMETLER)
     return f'<div class="ah-serit"><div class="ah-k"><nav class="ah-serit-ic" aria-label="Hurda türleri">{k}</nav></div></div>'
+
+
+GUVEN = [("Kapıda ödeme", "Ödemeyi hurdayı teslim aldığımız anda, kapıda yapıyoruz.", '<path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h2M16 15h2" stroke="currentColor" stroke-width="2"/>'),
+         ("Adresten alım", "Hurdanızı taşımanıza gerek yok; adresinize gelip alıyoruz.", '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5"/>'),
+         ("Fotoğrafla ön değerlendirme", "WhatsApp'tan fotoğraf gönderin, değerini baştan konuşalım.", '<rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7l2-3h4l2 3"/>'),
+         ("Türüne göre değerlendirme", "Demir, bakır, alüminyum ve sarıyı ayrı ayrı değerlendiriyoruz.", '<path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>')]
+
+
+def guven():
+    k = "".join(f'<li><i><svg viewBox="0 0 24 24" aria-hidden="true">{ik}</svg></i><div><b>{E(a)}</b><span>{E(m)}</span></div></li>' for a, m, ik in GUVEN)
+    return f'<div class="ah-guven-d"><div class="ah-k"><ul class="ah-guven">{k}</ul></div></div>'
 
 
 def foto_bolum(foto, baslik, paragraflar, liste=None, ters=False, zemin=False):
@@ -236,7 +251,7 @@ def turler(baslik="Aldığımız hurdalar"):
 
 ADIM = [("Arayın veya fotoğraf gönderin", "Hurdanın türünü, yaklaşık miktarını ve adresinizi telefonda anlatın ya da WhatsApp'tan fotoğraf gönderin."),
         ("Değerini konuşalım", "Malzemeyi değerlendirip güncel değeri söylüyor, alım için uygun gün ve saati birlikte belirliyoruz."),
-        ("Adresinizden alalım", "Belirlenen zamanda adresinize gelip hurdayı yüklüyor ve alımı tamamlıyoruz.")]
+        ("Adresinizden alalım, kapıda ödeyelim", "Belirlenen zamanda adresinize gelip hurdayı yüklüyor, ödemeyi kapıda yapıyoruz.")]
 
 
 def adimlar():
@@ -269,12 +284,12 @@ def ana():
         ["Metalleri türüne göre ayrı tutun", "Kabloları yakmayın, olduğu gibi bırakın", "Doğramalardan camı, bataryalardan plastiği ayırın", "Emin değilseniz fotoğraf gönderin, birlikte bakalım"])
     b2 = foto_bolum("toplama", "Evden, iş yerinden ve şantiyeden", [
         "Ankara Hurdacı olarak Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt ve Gölbaşı'nda adresinize gelip hurda alıyoruz. Çalışmayan beyaz eşya, kombi, klima ve kalorifer peteğinden metal mobilyaya kadar ev hurdalarını da değerlendiriyoruz.",
-        "Kentsel dönüşüm, tadilat ve taşınma sırasında çıkan hurdaları çöpe ya da sokağa bırakmak yerine bizi arayın. Hurdanızı bir yere taşımanıza gerek yok; uygun gün ve saatte adresinize gelip alalım."],
+        "Kentsel dönüşüm, tadilat ve taşınma sırasında çıkan hurdaları çöpe ya da sokağa bırakmak yerine bizi arayın. Hurdanızı bir yere taşımanıza gerek yok; uygun gün ve saatte adresinize gelip alalım, ödemeyi de kapıda yapalım."],
         ["Beyaz eşya, kombi, klima, petek", "Ofis, dükkân ve depo boşaltma", "Şantiye demiri, profil ve kablo artıkları"], ters=True, zemin=True)
-    g = (giris + ikon_serit() + turler() + b1 + adimlar() + b2 + ilceler()
+    g = (giris + guven() + turler() + b1 + adimlar() + b2 + ilceler()
          + f'<section class="ah-bolum"><div class="ah-k ah-metin ah-metin--orta"><h2>Sık sorulan sorular</h2>{sss(ANA_SSS)}</div></section>' + bant())
     yaz("/", "Ankara Hurdacı | Evden ve İş Yerinden Hurda Alımı — 0545 871 05 91",
-        "Ankara hurdacı: Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt ve Gölbaşı'nda demir, bakır, alüminyum, kablo ve ev hurdası alımı. Hemen arayın.",
+        "Ankara hurdacı: Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt ve Gölbaşı'nda adresten hurda alımı, kapıda ödeme. Demir, bakır, alüminyum, kablo, ev hurdası.",
         g, "/", [sss_ld(ANA_SSS), {"@type": "WebSite", "url": ALAN + "/", "name": FIRMA["ad"], "inLanguage": "tr"}])
 
 
@@ -321,7 +336,7 @@ def ilce(s, ad, bul, yon, yerler, par):
 <p>{E(par)}</p>{yer}
 <h2>{E(bul)} aldığımız hurdalar</h2><ul class="ah-liste">{hz}</ul>
 <h2>{E(bul)} alım nasıl yapılıyor?</h2>
-<p>Önce hurdanın türünü, miktarını ve {E(ad)} içindeki adresi öğreniyoruz. Fotoğraf gönderirseniz malzemeyi daha doğru değerlendirip güncel değeri baştan söyleyebiliyoruz. Ardından alım için uygun gün ve saati birlikte belirliyor, belirlenen zamanda adresinize gelip hurdayı yüklüyoruz.</p>
+<p>Önce hurdanın türünü, miktarını ve {E(ad)} içindeki adresi öğreniyoruz. Fotoğraf gönderirseniz malzemeyi daha doğru değerlendirip güncel değeri baştan söyleyebiliyoruz. Ardından alım için uygun gün ve saati birlikte belirliyor, belirlenen zamanda adresinize gelip hurdayı yüklüyor, ödemeyi kapıda yapıyoruz.</p>
 <h2>Ev, site ve iş yerlerinde alım</h2>
 <p>{E(bul)} apartman dairesi, müstakil ev, site deposu, dükkân, atölye ya da şantiye fark etmeksizin hurdanın bulunduğu yere geliyoruz. Site ve iş yerlerinde yönetimin ya da iş yeri sorumlusunun bilgilendirilmesi, aracın yanaşacağı noktanın önceden belirlenmesi alımın sorunsuz ve kısa sürede tamamlanmasını sağlar. Bodrum, çatı katı ya da depo gibi ulaşılması zor yerlerdeki hurdalar için de yükleme şeklini önceden konuşuyoruz.</p>
 <h2>Hurdanızın değerini artırmak için</h2>
@@ -369,6 +384,7 @@ def iletisim():
 <a href="tel:{TEL2}">{I_TEL}<span><small>Telefon 2</small><b>{TEL2G}</b></span></a>
 <a class="ah-il-wa" href="{WA}" target="_blank" rel="noopener">{I_WA}<span><small>WhatsApp</small><b>Fotoğraf gönder</b></span></a></div>
 <h2>Ararken hazır tutun</h2><ul class="ah-liste"><li>Hurdanın türü (demir, bakır, alüminyum, kablo, beyaz eşya…)</li><li>Yaklaşık miktarı</li><li>Adres ve hurdanın binadaki yeri</li><li>Mümkünse birkaç fotoğraf</li></ul>
+<h2>Ödeme</h2><p>Hurdayı adresinizden teslim aldığımız anda ödemeyi kapıda yapıyoruz.</p>
 <h2>Yetkililer</h2><p>{E(" & ".join(FIRMA["yetkililer"]))}</p>
 <h2>Hizmet bölgesi</h2><p>Ankara: Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt, Gölbaşı.</p>'''
     g = yol_html(yol) + ust_bolum("İletişim", "Arayın ya da WhatsApp'tan fotoğraf gönderin.") + f'<section class="ah-bolum"><div class="ah-k ah-metin ah-metin--orta">{m}</div></section>'
@@ -388,6 +404,7 @@ def main():
     gorseller()
     shutil.copy(KAYNAK / "ah.css", KOK / "ah.css")
     shutil.copy(KAYNAK / "ah.js", KOK / "ah.js")
+    shutil.copytree(KAYNAK / "fonts", KOK / "fonts", dirs_exist_ok=True)
     (KOK / "favicon-eski.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#0d3b36"/>'
                                      '<path d="M24 8 10 16v7l14-8 14 8v-7z" fill="#e08a3c"/><path d="M10 27v7l14 8 14-8v-7l-14 8z" fill="#f2c38f"/></svg>', encoding="utf-8")
     ana(); turler_sayfa()

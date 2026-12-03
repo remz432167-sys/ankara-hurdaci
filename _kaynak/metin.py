@@ -107,7 +107,7 @@ HIZMET_METIN = {
 }
 
 ORTAK = [
-    ("Nasıl fiyat alırsınız?", "Hurdanın türünü, yaklaşık miktarını ve bulunduğu adresi telefonda ya da WhatsApp'tan iletin. Mümkünse birkaç fotoğraf gönderin. Malzemeyi değerlendirip size güncel değeri söylüyoruz; alımı da uygun gün ve saate planlıyoruz. Hurda fiyatları piyasaya göre sık değiştiği için sitede sabit fiyat yayınlamıyoruz."),
+    ("Nasıl fiyat alırsınız?", "Hurdanın türünü, yaklaşık miktarını ve bulunduğu adresi telefonda ya da WhatsApp'tan iletin. Mümkünse birkaç fotoğraf gönderin. Malzemeyi değerlendirip size güncel değeri söylüyoruz; alımı da uygun gün ve saate planlıyoruz. Alımı adresinizden yapıyor, ödemeyi kapıda, hurdayı teslim aldığımız anda yapıyoruz. Hurda fiyatları piyasaya göre sık değiştiği için sitede sabit fiyat yayınlamıyoruz."),
     ("Hizmet verdiğimiz ilçeler", "Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt ve Gölbaşı'nda adresinize gelip hurda alıyoruz. Bulunduğunuz mahalleyi ve hurdanın binadaki yerini söylemeniz, aracın doğru noktaya yanaşmasını ve yüklemenin hızlı tamamlanmasını sağlar."),
 ]
 
@@ -117,6 +117,7 @@ ANA_SSS = [
     ("Ankara'da hangi ilçelere geliyorsunuz?", "Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt ve Gölbaşı'nda adresinize gelip hurda alıyoruz."),
     ("Hangi hurdaları alıyorsunuz?", "Demir, bakır, alüminyum, sarı (pirinç), kablo ile ev, iş yeri ve şantiye hurdalarını alıyoruz."),
     ("Hurda fiyatını nasıl öğrenebilirim?", "Hurdanın türünü ve miktarını telefonda anlatın ya da WhatsApp'tan fotoğraf gönderin; güncel değeri söyleyelim."),
+    ("Ödemeyi ne zaman yapıyorsunuz?", "Ödemeyi kapıda, hurdayı adresinizden teslim aldığımız anda yapıyoruz."),
     ("Hurdaları ayırmam gerekir mi?", "Zorunlu değil, ancak demir, bakır, alüminyum ve sarıyı ayrı tutmak hurdanızın toplam değerini artırabilir."),
     ("Size nasıl ulaşabilirim?", "0545 871 05 91 ve 0536 969 04 13 numaralarından arayabilir ya da WhatsApp'tan yazabilirsiniz."),
 ]

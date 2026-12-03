@@ -160,3 +160,30 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
  .ah-turler{grid-template-columns:1fr 1fr}.ah-fb{grid-template-columns:1fr;gap:28px}.ah-fb--ters .ah-fb-foto{order:0}
 }
 @media (max-width:600px){.ah-turler{grid-template-columns:1fr}.ah-logo--img img{height:42px}.ah-serit-ic a{font-size:.82rem;padding:16px 4px}.ah-serit-ic i{width:44px;height:44px}}
+
+/* ---- v3 ---- */
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/bricolage-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/bricolage-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url(/fonts/onest-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url(/fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body{font-family:"Onest","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.ah-b,.ah-serit-ic a,.ah-rozet,.ah-hero-rozet b,.ah-guven b{font-family:"Bricolage Grotesque","Onest",system-ui,sans-serif}
+h1,h2{font-weight:800;letter-spacing:-.025em}
+.ah-hero-ic--iki{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.ah-hero-kart{margin:0;position:relative}
+.ah-hero-kart img{border-radius:26px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.45);border:6px solid rgba(255,255,255,.08)}
+.ah-hero-kart figcaption{position:absolute;right:14px;top:12px;font-size:.7rem;background:rgba(0,0,0,.45);color:#fff;padding:2px 8px;border-radius:999px}
+.ah-hero-rozet{position:absolute;left:-26px;bottom:28px;background:#fff;color:var(--p);border-radius:18px;padding:14px 18px 14px 62px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.ah-hero-rozet:before{content:"₺";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--b2);color:#1d1208;display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.ah-hero-rozet b{display:block;font-size:1.15rem}.ah-hero-rozet span{font-size:.85rem;color:var(--s)}
+.ah-guven-d{position:relative;z-index:2;margin-top:-50px}
+.ah-guven{list-style:none;margin:0;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(13,59,54,.16)}
+.ah-guven li{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px}
+.ah-guven li:first-child{background:linear-gradient(135deg,#fbeadb,#f6dcc2)}
+.ah-guven i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--p);color:var(--k);flex:none}
+.ah-guven svg{width:24px;height:24px;fill:currentColor}
+.ah-guven b{display:block;color:var(--p);font-size:1.05rem;line-height:1.25}.ah-guven span{font-size:.88rem;color:var(--s);line-height:1.45;display:block;margin-top:3px}
+.ah-bolum:has(.ah-turler){padding-top:70px}
+@media (max-width:1000px){.ah-guven{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.ah-hero-ic--iki{grid-template-columns:1fr;gap:34px}.ah-hero-rozet{left:12px;bottom:12px;padding:10px 14px 10px 54px}.ah-hero-rozet:before{width:30px;height:30px}}
+@media (max-width:560px){.ah-guven{grid-template-columns:1fr}.ah-guven li{padding:14px}}
