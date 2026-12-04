@@ -119,5 +119,5 @@ ANA_SSS = [
     ("Hurda fiyatını nasıl öğrenebilirim?", "Hurdanın türünü ve miktarını telefonda anlatın ya da WhatsApp'tan fotoğraf gönderin; güncel değeri söyleyelim."),
     ("Ödemeyi ne zaman yapıyorsunuz?", "Ödemeyi kapıda, hurdayı adresinizden teslim aldığımız anda yapıyoruz."),
     ("Hurdaları ayırmam gerekir mi?", "Zorunlu değil, ancak demir, bakır, alüminyum ve sarıyı ayrı tutmak hurdanızın toplam değerini artırabilir."),
-    ("Size nasıl ulaşabilirim?", "0545 871 05 91 ve 0536 969 04 13 numaralarından arayabilir ya da WhatsApp'tan yazabilirsiniz."),
+    ("Size nasıl ulaşabilirim?", "0545 871 05 91 numarasından arayabilir ya da WhatsApp'tan yazabilirsiniz."),
 ]

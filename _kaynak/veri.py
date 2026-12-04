@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Ankara Hurdacı — site verisi. Teyitli (müşteri mesajı 2026-12-03): firma adı Ankara Hurdacı,
-Yiğit Öztürk & Oruç Öztürk, 0545 871 05 91, 0536 969 04 13, ilçeler: Çankaya, Yenimahalle, Keçiören,
+Yiğit Öztürk & Oruç Öztürk, 0545 871 05 91 (tek numara, 2026-12-04), ilçeler: Çankaya, Yenimahalle, Keçiören,
 Çubuk, Pursaklar, Akyurt, Gölbaşı. Fiyat, yıl, kg sınırı, peşin ödeme, hassas tartı gibi iddialar YAZILMAZ."""
 
 FIRMA = {
@@ -8,7 +8,6 @@ FIRMA = {
     "yetkililer": ["Yiğit Öztürk", "Oruç Öztürk"],
     "alan": "https://ankara-hurdaci.net.tr",
     "tel": "+905458710591", "tel_goster": "0545 871 05 91",
-    "tel2": "+905369690413", "tel2_goster": "0536 969 04 13",
     "wa": "905458710591",   # WhatsApp ilk numara varsayıldı — teyit edilecek
     "gtag_ids": [], "aw": "", "aw_tel": "", "aw_wa": "",
 }

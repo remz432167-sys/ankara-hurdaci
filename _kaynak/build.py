@@ -14,7 +14,7 @@ from PIL import Image, ImageOps  # noqa: E402
 
 E = html.escape
 ALAN = FIRMA["alan"].rstrip("/")
-TEL, TELG, TEL2, TEL2G = FIRMA["tel"], FIRMA["tel_goster"], FIRMA["tel2"], FIRMA["tel2_goster"]
+TEL, TELG = FIRMA["tel"], FIRMA["tel_goster"]
 WA = f"https://wa.me/{FIRMA['wa']}?text={quote('Merhaba, hurda satmak istiyorum.')}"
 KORU = {"_kaynak", ".git", ".gitignore", "README.md"}
 SURUM = "1"
@@ -115,7 +115,7 @@ def alt():
     il = "".join(f'<li><a href="/{s}-hurdaci/">{E(a)} Hurdacı</a></li>' for s, a, *_ in ILCELER)
     return f'''<footer class="ah-alt"><div class="ah-k ah-alt-grid">
 <div>{logo_html("ah-logo--acik")}<p>Ankara'da evden, iş yerinden ve şantiyeden hurda alımı. Adresten alım, kapıda ödeme.</p>
-<p class="ah-alt-tel"><a href="tel:{TEL}">{TELG}</a><br><a href="tel:{TEL2}">{TEL2G}</a></p>
+<p class="ah-alt-tel"><a href="tel:{TEL}">{TELG}</a></p>
 <p>{E(" & ".join(FIRMA["yetkililer"]))}</p></div>
 <div><h2>Hurda Türleri</h2><ul>{hz}</ul></div><div><h2>İlçeler</h2><ul>{il}</ul></div></div>
 <div class="ah-k ah-alt-son">© {E(FIRMA["ad"])} · Ankara</div></footer>
@@ -141,7 +141,7 @@ ISL = f"{ALAN}/#isletme"
 
 def isletme():
     d = {"@type": ["LocalBusiness", "RecyclingCenter"], "@id": ISL, "name": FIRMA["ad"], "url": ALAN + "/",
-         "telephone": [TEL, TEL2], "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressRegion": "Ankara", "addressCountry": "TR"},
+         "telephone": TEL, "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressRegion": "Ankara", "addressCountry": "TR"},
          "employee": [{"@type": "Person", "name": n} for n in FIRMA["yetkililer"]],
          "areaServed": [{"@type": "AdministrativeArea", "name": f"{a}, Ankara"} for _, a, *_ in ILCELER],
          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": a, "url": f"{ALAN}/{s}/"}} for s, a, *_ in HIZMETLER]}
@@ -208,14 +208,12 @@ def ust_bolum(h1, giris, etiket="", foto=None, buyuk=False):
         if buyuk and "insan" in FOTO:
             sag = (f'<figure class="ah-hero-kart">{resim("insan", "(max-width: 900px) 100vw, 520px", True)}'
                    '<div class="ah-hero-rozet"><b>Kapıda ödeme</b><span>Hurdanız adresinizden alınır</span></div><figcaption>Temsili görsel</figcaption></figure>')
-        return f'''<section class="ah-hero{' ah-hero--buyuk' if buyuk else ''}">{bg}<div class="ah-k ah-hero-ic{' ah-hero-ic--iki' if sag else ''}"><div class="ah-hero-metin">{et}<h1>{E(h1)}</h1><p class="ah-lead">{E(giris)}</p>{cta()}
-<p class="ah-ikinci">İkinci hat: <a href="tel:{TEL2}">{TEL2G}</a></p>{rozet}</div>{sag}</div></section>'''
+        return f'''<section class="ah-hero{' ah-hero--buyuk' if buyuk else ''}">{bg}<div class="ah-k ah-hero-ic{' ah-hero-ic--iki' if sag else ''}"><div class="ah-hero-metin">{et}<h1>{E(h1)}</h1><p class="ah-lead">{E(giris)}</p>{cta()}{rozet}</div>{sag}</div></section>'''
     f = ""
     if foto:
         f = '<div class="ah-ikonlar">' + "".join(f'<a href="/{s}/">{IKON[i]}<span>{E(KISA[i])}</span></a>' for s, a, i, _ in HIZMETLER) + "</div>"
     et = f'<p class="ah-etiket">{E(etiket)}</p>' if etiket else ""
-    return f'''<section class="ah-giris{' ah-giris--iki' if f else ''}"><div class="ah-k ah-giris-ic"><div>{et}<h1>{E(h1)}</h1><p class="ah-lead">{E(giris)}</p>{cta()}
-<p class="ah-ikinci">İkinci hat: <a href="tel:{TEL2}">{TEL2G}</a></p></div>{f}</div></section>'''
+    return f'''<section class="ah-giris{' ah-giris--iki' if f else ''}"><div class="ah-k ah-giris-ic"><div>{et}<h1>{E(h1)}</h1><p class="ah-lead">{E(giris)}</p>{cta()}</div>{f}</div></section>'''
 
 
 def ikon_serit():
@@ -270,7 +268,7 @@ def bant(b="Hurdanız mı var? Hemen arayın.", m="Türünü ve miktarını söy
 
 def iki_kolon(metin, yan_baslik="Hemen ulaşın", yan_ek=""):
     return f'''<section class="ah-bolum"><div class="ah-k ah-iki"><article class="ah-metin">{metin}</article>
-<aside class="ah-yan"><div class="ah-kutu ah-kutu--koyu"><h2>{E(yan_baslik)}</h2><p><a href="tel:{TEL}">{TELG}</a><br><a href="tel:{TEL2}">{TEL2G}</a></p>{cta("ah-cta--dik")}</div>{yan_ek}</aside></div></section>'''
+<aside class="ah-yan"><div class="ah-kutu ah-kutu--koyu"><h2>{E(yan_baslik)}</h2><p><a href="tel:{TEL}">{TELG}</a></p>{cta("ah-cta--dik")}</div>{yan_ek}</aside></div></section>'''
 
 
 # ---------------------------------------------------------------- sayfalar
@@ -327,7 +325,7 @@ def ilce(s, ad, bul, yon, yerler, par):
         yer = (f"<h2>{E(ad)} semtleri ve mahalleleri</h2><p>{E(', '.join(yerler[:-1]))} ve {E(yerler[-1])} gibi {E(ad)} semt ve mahallelerinde evden, iş yerinden ve şantiyeden hurda alıyoruz. "
                f"Adresinizi ve hurdanın binadaki yerini söylemeniz yeterli.</p>")
     hz = "".join(f'<li><a href="/{x}/"><b>{E(a)}</b></a> — {E(k)}</li>' for x, a, i, k in HIZMETLER)
-    S = [(f"{bul} hurdacı var mı?", f"Evet. {FIRMA['ad']} olarak {ad}'da adresinize gelip hurda alıyoruz. {TELG} veya {TEL2G} numarasını arayabilirsiniz.".replace(f"{ad}'da", bul)),
+    S = [(f"{bul} hurdacı var mı?", f"Evet. {FIRMA['ad']} olarak {ad}'da adresinize gelip hurda alıyoruz. {TELG} numarasını arayabilirsiniz.".replace(f"{ad}'da", bul)),
          (f"{bul} hangi hurdaları alıyorsunuz?", "Demir, bakır, alüminyum, sarı (pirinç), kablo ile beyaz eşya, kombi, klima, iş yeri ve şantiye hurdalarını alıyoruz."),
          (f"{bul} hurda fiyatları ne kadar?", "Fiyatlar piyasaya, hurdanın türüne ve durumuna göre değişir. Fotoğraf gönderin ya da arayın; güncel değeri söyleyelim."),
          (f"{bul} evden hurda alıyor musunuz?", "Evet. Evinizden, bahçenizden, deponuzdan ya da iş yerinizden hurdaları alıyoruz.")]
@@ -372,7 +370,7 @@ def hakkimizda():
 <h2>Neden hurdanızı satmalısınız?</h2>
 <p>Metal hurdalar geri dönüştürülerek yeniden üretime kazandırılabilir. Evde, bahçede ya da depoda yer kaplayan hurdaları elden çıkarmak hem alan açar hem de bu malzemelerin çöpe gitmesini önler.</p>
 <h2>Bize ulaşın</h2>
-<p>{E(TELG)} ve {E(TEL2G)} numaralarından arayabilir ya da WhatsApp'tan fotoğraf gönderebilirsiniz.</p>'''
+<p>{E(TELG)} numarasından arayabilir ya da WhatsApp'tan fotoğraf gönderebilirsiniz.</p>'''
     g = yol_html(yol) + ust_bolum("Hakkımızda", "Ankara'da evden, iş yerinden ve şantiyeden hurda alımı.") + f'<section class="ah-bolum"><div class="ah-k ah-metin ah-metin--orta">{m}</div></section>' + bant()
     yaz("/hakkimizda/", "Hakkımızda | Ankara Hurdacı", f"Ankara Hurdacı: {y}. Ankara'da evden, iş yerinden ve şantiyeden hurda alımı.", g, "/hakkimizda/", [yol_ld(yol, "/hakkimizda/")])
 
@@ -380,15 +378,14 @@ def hakkimizda():
 def iletisim():
     yol = [("Ana Sayfa", "/"), ("İletişim", None)]
     m = f'''<div class="ah-il">
-<a href="tel:{TEL}">{I_TEL}<span><small>Telefon 1</small><b>{TELG}</b></span></a>
-<a href="tel:{TEL2}">{I_TEL}<span><small>Telefon 2</small><b>{TEL2G}</b></span></a>
+<a href="tel:{TEL}">{I_TEL}<span><small>Telefon</small><b>{TELG}</b></span></a>
 <a class="ah-il-wa" href="{WA}" target="_blank" rel="noopener">{I_WA}<span><small>WhatsApp</small><b>Fotoğraf gönder</b></span></a></div>
 <h2>Ararken hazır tutun</h2><ul class="ah-liste"><li>Hurdanın türü (demir, bakır, alüminyum, kablo, beyaz eşya…)</li><li>Yaklaşık miktarı</li><li>Adres ve hurdanın binadaki yeri</li><li>Mümkünse birkaç fotoğraf</li></ul>
 <h2>Ödeme</h2><p>Hurdayı adresinizden teslim aldığımız anda ödemeyi kapıda yapıyoruz.</p>
 <h2>Yetkililer</h2><p>{E(" & ".join(FIRMA["yetkililer"]))}</p>
 <h2>Hizmet bölgesi</h2><p>Ankara: Çankaya, Yenimahalle, Keçiören, Çubuk, Pursaklar, Akyurt, Gölbaşı.</p>'''
     g = yol_html(yol) + ust_bolum("İletişim", "Arayın ya da WhatsApp'tan fotoğraf gönderin.") + f'<section class="ah-bolum"><div class="ah-k ah-metin ah-metin--orta">{m}</div></section>'
-    yaz("/iletisim/", "İletişim | Ankara Hurdacı — 0545 871 05 91", "Ankara Hurdacı iletişim: 0545 871 05 91, 0536 969 04 13, WhatsApp. Adresten hurda alımı.", g, "/iletisim/", [yol_ld(yol, "/iletisim/")])
+    yaz("/iletisim/", "İletişim | Ankara Hurdacı — 0545 871 05 91", "Ankara Hurdacı iletişim: 0545 871 05 91, WhatsApp. Adresten hurda alımı.", g, "/iletisim/", [yol_ld(yol, "/iletisim/")])
 
 
 def bulunamadi():

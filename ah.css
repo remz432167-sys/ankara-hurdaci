@@ -24,7 +24,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 .ah-giris h1{color:#fff}.ah-lead{font-size:1.12rem;max-width:620px}
 .ah-giris--iki .ah-giris-ic{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .ah-etiket{margin:0;color:var(--k);font-weight:600;font-size:.9rem;letter-spacing:.02em}
-.ah-ikinci{margin:14px 0 0;font-size:.95rem}.ah-ikinci a{color:var(--k);font-weight:700}
+
 .ah-ust-foto img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .ah-ikonlar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .ah-ikonlar a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:.92rem}
