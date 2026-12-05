@@ -9,6 +9,7 @@ FIRMA = {
     "alan": "https://ankara-hurdaci.net.tr",
     "tel": "+905458710591", "tel_goster": "0545 871 05 91",
     "wa": "905458710591",   # WhatsApp ilk numara varsayıldı — teyit edilecek
+    "gtm": "GTM-WDGC5X8Z",  # GA4 G-Q90XRMTBPH + Ads AW-18615800076 dönüşümleri GTM içinde (2026-12-05)
     "gtag_ids": [], "aw": "", "aw_tel": "", "aw_wa": "",
 }
 

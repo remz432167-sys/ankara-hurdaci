@@ -122,7 +122,19 @@ def alt():
 <div class="ah-mobil"><a href="tel:{TEL}">{I_TEL}<span>Hemen Ara</span></a><a class="ah-mobil-wa" href="{WA}" target="_blank" rel="noopener">{I_WA}<span>WhatsApp</span></a></div>'''
 
 
+def gtm_body():
+    g = FIRMA.get("gtm", "")
+    return (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={g}" height="0" width="0" '
+            f'style="display:none;visibility:hidden"></iframe></noscript>') if g else ""
+
+
 def gtag():
+    g = FIRMA.get("gtm", "")
+    if g:
+        return ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+                "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+                "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})"
+                f"(window,document,'script','dataLayer','{g}');</script>")
     ids = [i for i in FIRMA.get("gtag_ids", []) if i]
     if not ids:
         return ""
@@ -185,7 +197,7 @@ def yaz(url, title, desc, govde, aktif="", ld=None, noindex=False):
 <meta name="geo.region" content="TR-06"><meta name="geo.placename" content="Ankara">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ah.css?v={SURUM}">
 <script type="application/ld+json">{graf}</script>{gtag()}
-</head><body>
+</head><body>{gtm_body()}
 {ust(aktif)}
 <main>{govde}</main>
 {alt()}
